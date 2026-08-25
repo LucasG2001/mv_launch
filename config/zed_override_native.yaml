@@ -1,0 +1,29 @@
+/**:
+  ros__parameters:
+    general:
+      grab_resolution: "HD720"
+      grab_frame_rate: 30
+      pub_resolution: "NATIVE"
+      pub_downscale_factor: 1.0
+      # Use neural depth estimation (AI-based) instead of stereo
+      # Available modes: 0=STANDARD, 1=FILL, 2=ULTRA, 3=NEURAL (requires ZED 2/2.5/+)
+      depth_mode: "NEURAL"
+      # Confidence threshold for valid depth (0-100, higher=stricter)
+      depth_confidence_threshold: 50
+    # The pipeline (MultiCamGrabberRealsense) only ever reads zed2i_1's
+    # rgb/color/rect/image + depth/depth_registered (+ their camera_info) --
+    # its extrinsic is static, from config/camera_extrinsics_realsense.yaml
+    # in Masterthesis-vision, not from ZED odometry/tf. IMU, point cloud and
+    # positional tracking are pure network/CPU overhead here; turn them off.
+    sensors:
+      publish_imu: false
+      publish_imu_raw: false
+    depth:
+      publish_point_cloud: false
+    pos_tracking:
+      # NOTE: pos_tracking.publish_tf/publish_map_tf are hard-overridden by
+      # zed_camera.launch.py's own publish_tf/publish_map_tf launch
+      # arguments regardless of what's set here -- those are disabled at the
+      # call site in zed_realsense_trio.launch.py instead.
+      pos_tracking_enabled: false
+      publish_odom_pose: false
