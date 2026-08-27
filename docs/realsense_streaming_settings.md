@@ -24,7 +24,7 @@ number), with these launch arguments for each of `realsense_1` /
 launch_arguments={
     "camera_namespace": "realsense_1",   # or "realsense_2"
     "camera_name": "camera",
-    "serial_no": ["'", rs1_serial, "'"],  # default 260322275185 / 260522275434
+    "serial_no": ["'", rs1_serial, "'"],  # default 260522275434 / 260322275185
     "enable_color": "true",
     "enable_depth": "true",
     "align_depth.enable": "true",

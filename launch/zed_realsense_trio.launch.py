@@ -216,6 +216,17 @@ def generate_launch_description() -> LaunchDescription:
                         ("image", "camera/color/image_raw"),
                         ("camera_info", "camera/color/camera_info"),
                         ("image_rect", "camera/color/image_rect"),
+                        # image_transport's ROS2 remap only rewrites the exact
+                        # topic name given above ("image_rect"); it does NOT
+                        # propagate to the compressed/compressedDepth/theora
+                        # sibling topics that the transport plugins publish
+                        # alongside it. Without these explicit remaps, both
+                        # this node and rectify_aligned_depth_node advertise
+                        # their sub-transports under the same unremapped
+                        # "<namespace>/image_rect/..." name and collide.
+                        ("image_rect/compressed", "camera/color/image_rect/compressed"),
+                        ("image_rect/compressedDepth", "camera/color/image_rect/compressedDepth"),
+                        ("image_rect/theora", "camera/color/image_rect/theora"),
                     ],
                     parameters=[{"interpolation": 1}],
                 ),
@@ -228,6 +239,15 @@ def generate_launch_description() -> LaunchDescription:
                         ("image", "camera/aligned_depth_to_color/image_raw"),
                         ("camera_info", "camera/aligned_depth_to_color/camera_info"),
                         ("image_rect", "camera/aligned_depth_to_color/image_rect"),
+                        # Same sub-transport remap gap as rectify_color_node
+                        # above. compressedDepth (16-bit PNG) is the transport
+                        # actually usable for this 16UC1 depth stream;
+                        # compressed (JPEG) and theora are 8-bit/color-only
+                        # and will simply go unused, but are remapped too so
+                        # they don't silently collide with the color node's.
+                        ("image_rect/compressed", "camera/aligned_depth_to_color/image_rect/compressed"),
+                        ("image_rect/compressedDepth", "camera/aligned_depth_to_color/image_rect/compressedDepth"),
+                        ("image_rect/theora", "camera/aligned_depth_to_color/image_rect/theora"),
                     ],
                     parameters=[{"interpolation": 0}],
                 ),
