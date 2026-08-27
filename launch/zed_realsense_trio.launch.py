@@ -277,8 +277,8 @@ def generate_launch_description() -> LaunchDescription:
             # realsense2_camera_node's serial_no parameter to load as a
             # string (not int) happens at the "serial_no": [...] site below,
             # not in this default, to avoid double-quoting.
-            DeclareLaunchArgument("rs1_serial", default_value="260322275185"),
-            DeclareLaunchArgument("rs2_serial", default_value="260522275434"),
+            DeclareLaunchArgument("rs1_serial", default_value="260522275434"),
+            DeclareLaunchArgument("rs2_serial", default_value="260322275185"),
             # Dual-arm frame names (lbr_dual_arm_description/urdf/lbr_dual_arm.xacro
             # prefixes every link with the arm's robot_name). See
             # flange_pose_publisher.py docstring for the "these are the pipeline's
